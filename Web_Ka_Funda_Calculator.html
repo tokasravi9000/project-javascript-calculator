@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculator | वेब का फंडा</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { min-height: 100vh; display: grid; place-content: center; gap: 18px; background: #f3e9c9; font-family: system-ui, sans-serif; }
+  .calc { width: 320px; padding: 20px; border-radius: 28px; background: #1c2a4a; }
+  #display { height: 84px; margin-bottom: 16px; padding: 0 16px; border-radius: 16px; background: #d6ecd9; color: #1c2a4a; font: 700 40px/84px ui-monospace, monospace; text-align: right; overflow: hidden; }
+  .keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  button { height: 60px; border: 0; border-radius: 14px; background: #fff; color: #1c2a4a; font-size: 26px; font-weight: 700; cursor: pointer; }
+  button:active { transform: scale(.94); }
+  .op { background: #ff6a2b; color: #fff; }
+  .c { grid-column: span 4; background: #d93434; color: #fff; }
+  .eq { background: #1f9d61; color: #fff; }
+  p { text-align: center; color: #1c2a4a; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- शक्ल: बटन और स्क्रीन -->
+<div class="calc">
+  <div id="display">0</div>
+  <div class="keys">
+    <button class="c" onclick="saaf()">C</button>
+    <button onclick="ank('7')">7</button>
+    <button onclick="ank('8')">8</button>
+    <button onclick="ank('9')">9</button>
+    <button class="op" onclick="kaam('/')">÷</button>
+    <button onclick="ank('4')">4</button>
+    <button onclick="ank('5')">5</button>
+    <button onclick="ank('6')">6</button>
+    <button class="op" onclick="kaam('*')">×</button>
+    <button onclick="ank('1')">1</button>
+    <button onclick="ank('2')">2</button>
+    <button onclick="ank('3')">3</button>
+    <button class="op" onclick="kaam('-')">−</button>
+    <button onclick="ank('0')">0</button>
+    <button onclick="ank('.')">.</button>
+    <button class="eq" onclick="barabar()">=</button>
+    <button class="op" onclick="kaam('+')">+</button>
+  </div>
+</div>
+<p>वेब का फंडा</p>
+
+<script>
+// दिमाग: तीन डिब्बे, और एक boolean
+let pehla = "";     // पहला नंबर
+let nishan = "";    // + - * /
+let abhi = "";      // अभी जो लिख रहे हैं
+let naya = false;   // जवाब आ चुका? तो नया नंबर शुरू
+
+// स्क्रीन पर दिखाओ
+function dikhao() {
+  display.textContent = abhi === "" ? "0" : abhi;
+}
+
+// अंक वाला बटन दबा
+function ank(x) {
+  if (naya) { abhi = ""; naya = false; }
+  if (x === "." && abhi.includes(".")) { x = ""; }
+  abhi = abhi + x;
+  dikhao();
+}
+
+// + - * / वाला बटन दबा
+function kaam(n) {
+  if (abhi === "Error") { saaf(); }
+  if (nishan !== "" && abhi !== "") { barabar(); }
+  if (abhi !== "") { pehla = abhi; }
+  nishan = n;
+  abhi = "";
+}
+
+// = वाला बटन दबा
+function barabar() {
+  if (nishan !== "") {
+    const a = Number(pehla);
+    const b = Number(abhi);
+    let jawab;
+
+    switch (nishan) {
+      case "+": jawab = a + b; break;
+      case "-": jawab = a - b; break;
+      case "*": jawab = a * b; break;
+      case "/": jawab = b === 0 ? "Error" : a / b; break;
+    }
+
+    if (typeof jawab === "number") {
+      jawab = Number(jawab.toFixed(8));
+    }
+
+    abhi = String(jawab);
+    nishan = "";
+    naya = true;
+    dikhao();
+  }
+}
+
+// C वाला बटन दबा
+function saaf() {
+  pehla = "";
+  nishan = "";
+  abhi = "";
+  dikhao();
+}
+</script>
+</body>
+</html>
